@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simba: concept prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+<link href="pages.css" rel="stylesheet">
+</head>
+<body class="home xmas">
+<header>
+  <a class="brand" href="#/" aria-label="Simba home"><span class="static"><i class="lion" style="--s:40px"></i><b>Simba</b></span></a>
+  <nav id="nav" aria-label="Pages"><i id="navpill"></i><a href="#/" data-page="home">Home</a><a href="#/shop" data-page="shop">Shop</a><a href="#/restaurant" data-page="restaurant">Restaurant</a><a href="#/branches" data-page="branches">Branches</a><a href="#/about" data-page="about">About</a></nav>
+  <div class="actions">
+    <button id="searchBtn" class="iconbtn" aria-label="Search" aria-expanded="false" aria-controls="searchbar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></button>
+    <button id="cartBtn" class="iconbtn" aria-label="Cart, 0 items"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.3 10.4a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.1"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></svg><em id="count" hidden>0</em></button>
+  </div>
+  <div id="searchbar" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="q" placeholder="Search milk, rice, honey…" aria-label="Search products" autocomplete="off"><button id="searchClose" class="iconbtn" aria-label="Close search">✕</button></div>
+</header>
+<div id="emblem" aria-hidden="true"><i class="lion"></i><b>Simba</b></div>
+
+<main id="home">
+<section id="story" aria-label="From your phone to all of Kigali">
+  <div class="stage">
+    <div id="map">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5 62C20 50 30 70 48 52S75 30 105 34M20 -5C30 25 55 35 52 55S60 85 72 105M-5 28C25 34 40 20 62 30S90 60 105 66M8 105C22 80 45 82 58 68S88 55 92 -5"/>
+      </svg>
+      <div id="dots"></div>
+    </div>
+    <div id="world">
+      <video id="aisleV" src="assets/aisle.mp4" muted loop playsinline preload="auto"></video>
+      <div class="shade"></div>
+      <div id="flyers"></div>
+      <div class="beam"></div>
+      <div id="bokeh" aria-hidden="true"></div>
+      <div id="rig"><div id="phone" aria-label="Simba app on an iPhone">
+        <i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i>
+        <div class="screen">
+          <div class="status"><b>9:41</b><span><i class="sig"></i><i class="bat"></i></span></div>
+          <div id="island"><em>✓</em><div><b>Paid with Mobile Money</b><span>Order received</span></div></div>
+          <div class="appbar"><i class="lion" style="--s:30px"></i><b>Simba</b><span id="pcount">0 items</span></div>
+          <div class="banner"><video src="assets/veg.mp4#t=2" muted loop playsinline preload="auto"></video><b>Fresh today</b></div>
+          <div id="plist"></div>
+          <div class="paybar">Checkout<span id="ptotal">RWF 0</span></div>
+          <i class="homebar"></i>
+        </div>
+      </div></div>
+    </div>
+    <div id="finale"><i class="lion"></i><h2>Simba</h2><a href="#aisles" class="cta">Shop now</a></div>
+    <div id="captions">
+      <h1><span>Your <em>supermarket</em>,</span><span>in your hand.</span></h1>
+      <h1>Straight from<br>the aisle.</h1>
+      <h1>11 branches.<br>One Kigali.</h1>
+    </div>
+    <div class="film" aria-hidden="true"></div>
+    <a id="promo" href="#offers"><i aria-hidden="true">🎄</i><span><b>Christmas offers</b><small>Save up to 21% this season</small></span><em aria-hidden="true">→</em></a>
+    <div class="controls"><button id="play">▶ Play the story</button><a href="#aisles">Skip to shop</a></div>
+  </div>
+</section>
+
+<section id="offers" aria-label="Christmas offers"></section>
+
+<section id="aisles">
+  <h2>Walk the aisles</h2>
+  <p class="sub">Drag, swipe or use the arrow keys. Tap the middle aisle to step in.</p>
+  <div id="ring" tabindex="0" aria-roledescription="carousel" aria-label="Categories"></div>
+  <div class="ringnav"><button data-step="-1" aria-label="Previous aisle">←</button><button id="enter">Step into <span id="aname"></span></button><button data-step="1" aria-label="Next aisle">→</button></div>
+</section>
+
+</main>
+
+<section id="shop" hidden>
+  <h2 id="shopTitle">Shop everything</h2>
+  <p class="sub">Hover a card, or scroll to it on a phone, to see it come alive. Sample prices.</p>
+  <div id="chips"></div>
+  <div class="tools">
+    <span id="found" role="status"></span>
+    <label>Price <select id="max"><option value="0">Any</option><option value="5000">Under RWF 5,000</option><option value="15000">Under RWF 15,000</option></select></label>
+    <label>Sort <select id="sort"><option value="">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="name">Name: A to Z</option></select></label>
+  </div>
+  <div id="grid"></div>
+</section>
+
+<section id="restaurant" class="view" data-view="restaurant" hidden></section>
+<section id="branches" class="view" data-view="branches" hidden></section>
+<section id="about" class="view" data-view="about" hidden></section>
+<section id="checkout" class="view" data-view="checkout" hidden></section>
+
+<footer>Concept prototype for a pitch. Not an official Simba website. Delivery arrives in a later phase.</footer>
+
+<nav id="tabs" aria-label="Pages"><a href="#/" data-page="home"><span aria-hidden="true">⌂</span>Home</a><a href="#/shop" data-page="shop"><span aria-hidden="true">▦</span>Shop</a><a href="#/restaurant" data-page="restaurant"><span aria-hidden="true">☕</span>Restaurant</a><a href="#/branches" data-page="branches"><span aria-hidden="true">◎</span>Branches</a><a href="#/about" data-page="about"><span aria-hidden="true">ⓘ</span>About</a></nav>
+<div id="wipe" aria-hidden="true"><i class="lion" style="--s:110px"></i></div>
+<aside id="drawer" aria-label="Cart"></aside>
+<div id="portal"></div>
+<script src="app.js"></script>
+<script src="pages.js"></script>
+</body>
+</html>

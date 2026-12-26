@@ -1,0 +1,17 @@
+CREDITS.md
+
+# large original videos (the compressed copies in prototype/assets are the ones used)
+originals-video/
+
+# private: screenshots and internal notes
+image*.png
+simba-revamp-plan.html
+
+# local settings, secrets and system files
+.claude/
+.vercel/
+.env
+.env.*
+.vscode/
+Thumbs.db
+.DS_Store
